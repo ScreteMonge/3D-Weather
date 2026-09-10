@@ -15,6 +15,7 @@ import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -457,6 +458,14 @@ public class CyclesPlugin extends Plugin
 		if (!weather.isHasSound() || !config.toggleAmbience())
 			return;
 
+		if (config.useAreaSoundsVolume()
+				&& (client.getVarpValue(VarPlayerID.OPTION_MASTER_VOLUME) == 0
+				|| client.getPreferences().getAreaSoundEffectVolume() == 0))
+		{
+			weatherManager.stopManagerSoundPlayers();
+			return;
+		}
+
 		if (config.weatherType() != CyclesConfig.WeatherType.DYNAMIC && config.disableWeatherUnderground() && (currentBiome == Biome.CAVE || currentBiome == Biome.LAVA_CAVE))
 			return;
 
@@ -591,7 +600,7 @@ public class CyclesPlugin extends Plugin
 		double weatherDensityFactor = getWeatherDensityFactor(weather);
 		double volumeDouble = getAmbientVolume() * weatherDensityFactor;
 
-		if (muffled)
+		if (muffled && !config.useAreaSoundsVolume())
 			volumeDouble = config.muffledVolume() * weatherDensityFactor;
 
 		return (int) volumeDouble;
