@@ -63,7 +63,7 @@ public class SoundPlayer
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                log.debug(e.getMessage());
             }
         });
         currentTrack = soundEffect;
