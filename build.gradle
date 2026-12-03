@@ -13,7 +13,7 @@ repositories {
 def runeLiteVersion = 'latest.release'
 
 dependencies {
-	implementation files('libs/jaco-mp3-player-0.9.5.jar')
+	implementation 'net.runelite:jaco-mp3-player:0.10.2-rl1'
 
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
 
@@ -26,7 +26,7 @@ dependencies {
 }
 
 group = 'com.weather3d'
-version = '1.2.7'
+version = '1.2.8'
 sourceCompatibility = '1.9'
 
 tasks.withType(JavaCompile) {
