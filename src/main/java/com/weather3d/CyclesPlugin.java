@@ -97,13 +97,16 @@ public class CyclesPlugin extends Plugin
 		overlayManager.add(cyclesOverlay);
 		overlayManager.add(lightningOverlay);
 
-		if (client.getLocalPlayer() != null)
+		clientThread.invoke(() ->
 		{
-			syncBiome();
-			syncSeason();
-			setConfigWeather();
-			handleWeatherManagers();
-		}
+			if (client.getLocalPlayer() != null)
+			{
+				syncBiome();
+				syncSeason();
+				setConfigWeather();
+				handleWeatherManagers();
+			}
+		});
 	}
 
 	@Override
