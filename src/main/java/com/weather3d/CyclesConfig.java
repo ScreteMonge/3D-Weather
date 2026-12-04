@@ -130,7 +130,7 @@ public interface CyclesConfig extends Config {
 	@ConfigItem(
 		keyName = "useAreaSoundsVolume",
 		name = "Use Area Sounds Volume",
-		description = "Use the in-game \"Area Sounds\" audio setting, overriding the \"Ambient Volume\" setting",
+		description = "Use the in-game \"Area Sounds\" audio setting, overriding the \"Ambient Volume\" and \"Muffled Volume\" settings",
 		section = audioSettings,
 		position = 9
 	)
